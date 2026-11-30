@@ -2,7 +2,7 @@ TARGET = sysprak-client
 
 
 # # TODO: Weitere C-Dateien hinzufügen, sobald die Module der anderen fertig sind.
-SRC = main.c
+SRC = main.c config.c
 
 # zugehörige Objektdateien
 OBJ = $(SRC:.c=.o)
