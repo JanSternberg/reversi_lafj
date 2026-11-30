@@ -2,10 +2,14 @@
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
+#include "config.h"
 
 int main(int argc, char *argv[]) {
     char *gameID = NULL;
     int playerNumber = 0;
+
+    // Standarddatei, falls kein -c angegeben
+    char *configFile = "client.conf";
 
     printf("Anzahl Argumente: %d\n", argc);
 
@@ -18,6 +22,10 @@ int main(int argc, char *argv[]) {
 
         if (strcmp(argv[i], "-p") == 0 && i + 1 < argc) {
             playerNumber = atoi(argv[i + 1]);
+        }
+
+        if (strcmp(argv[i], "-c") == 0 && i + 1 < argc) {
+            configFile = argv[i + 1];
         }
 
     }
@@ -37,6 +45,14 @@ int main(int argc, char *argv[]) {
             fprintf(stderr, "Fehler: Ungueltige Game-ID\n");
             return 1;
         }
+    }
+
+    // Speicher für Konfiguration
+    struct Config config = {0};
+
+    // Konfigurationsdatei einlesen
+    if (readConfig(configFile, &config) != 0) {
+        return 1;
     }
 
     return 0;
