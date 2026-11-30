@@ -1,16 +1,23 @@
 TARGET = sysprak-client
 
 
-# all c-files which we want to compile
+# alle C-Dateien
 SRC = main.c
 
-# basic orders
-all: 
-		gcc $(SRC) -o $(TARGET) -Wall -Wextra -Werror
-		@echo "Compiling successful! Start with ./$(TARGET)
+# zugehörige Objektdateien
+OBJ = $(SRC:.c=.o)
+
+# Programm erstellen
+all: $(OBJ)
+	gcc $(OBJ) -o $(TARGET)
+	@echo "Compiling successful! Start with ./$(TARGET)"
+
+# main.c kompilieren
+main.o: main.c 
+	gcc -Wall -Wextra -Werror -c main.c
 
 
 
-# clean up everything
+# erzeugte Dateien löschen
 clean:
-	rm -f $(TARGET)
+	rm -f $(TARGET) *.o
