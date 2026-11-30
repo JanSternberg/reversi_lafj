@@ -1,7 +1,7 @@
 TARGET = sysprak-client
 
 
-# alle C-Dateien
+# # TODO: Weitere C-Dateien hinzufügen, sobald die Module der anderen fertig sind.
 SRC = main.c
 
 # zugehörige Objektdateien
@@ -12,9 +12,9 @@ all: $(OBJ)
 	gcc $(OBJ) -o $(TARGET)
 	@echo "Compiling successful! Start with ./$(TARGET)"
 
-# main.c kompilieren
-main.o: main.c 
-	gcc -Wall -Wextra -Werror -c main.c
+# C-Dateien zu Objektdateien kompilieren
+%.o: %.c
+	gcc -Wall -Wextra -Werror -c $< -o $@
 
 
 
