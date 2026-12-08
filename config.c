@@ -22,11 +22,9 @@ int readConfig(const char *filename, struct Config *config) {
 
     // Wenn fopen() die Datei nicht öffnen konnte, gibt es NULL zurück.
     if (file == NULL) {
-        perror("Fehler beim öffnen der Konfigurationsdatei\n");
+        perror("Fehler beim Oeffnen der Konfigurationsdatei");
         return 1;
     }
-
-    printf("Konfigurationsdatei erfolgreich geöffnet!\n");
 
     char zeile[256];
 
@@ -96,11 +94,18 @@ int readConfig(const char *filename, struct Config *config) {
          if (strcmp(name, "GameKindName") == 0) {
             snprintf(config->gameKindName, sizeof(config->gameKindName), "%s", wert);
         }
-
-        printf("Name: '%s'\n", name);
-        printf("Wert: '%s'\n", wert);
     }
 
     fclose(file);
+    if (strlen(config->hostname) == 0 ||
+        config->portNumber <= 0 ||
+        config->portNumber > 65535 ||
+        strlen(config->gameKindName) == 0) {
+
+        fprintf(stderr, "Fehler: Ungueltige oder fehlende Konfigurationswerte\n");
+        return 1;
+        }
+
+
     return 0;
 }
